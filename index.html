@@ -21,6 +21,7 @@
 </head>
 <body class="text-slate-800">
 
+  <!-- العلامة المائية -->
   <div class="watermark" aria-hidden="true">
     <span>إدراك</span><span>إدراك</span><span>إدراك</span><span>إدراك</span>
     <span>إدراك</span><span>إدراك</span><span>إدراك</span><span>إدراك</span>
@@ -28,6 +29,7 @@
   </div>
 
   <div class="content-layer min-h-screen flex flex-col">
+    <!-- الهيدر -->
     <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -38,8 +40,11 @@
       </div>
     </header>
 
+    <!-- المحتوى الرئيسي -->
     <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-1">
+      <!-- شاشة الدخول والتسجيل -->
       <section id="authSection" class="max-w-md mx-auto">
+        <!-- صورة المنصة أعلى تسجيل الدخول -->
         <div class="mb-4 rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
           <img id="bannerImg" src="Gemini_Generated_Image_9d7ff7ef262fb268.jpeg" alt="منصة إدراك التعليمية"
                class="w-full h-48 object-cover"
@@ -76,6 +81,7 @@
         </div>
       </section>
 
+      <!-- لوحة الطالب -->
       <section id="studentSection" class="hidden space-y-6">
         <div class="bg-blue-900 text-white p-5 rounded-2xl shadow">
           <h2 class="text-xl font-extrabold">أهلاً بك في منصة إدراك</h2>
@@ -87,6 +93,7 @@
         </div>
       </section>
 
+      <!-- لوحة المدرس -->
       <section id="teacherSection" class="hidden space-y-6">
         <div id="teacherPendingAlert" class="hidden bg-amber-50 border border-amber-300 text-amber-800 p-4 rounded-2xl text-sm font-bold">
           حسابك قيد المراجعة من قبل إدارة المنصة. بمجرد الموافقة ستتمكن من نشر الكورسات.
@@ -109,6 +116,7 @@
         </div>
       </section>
 
+      <!-- لوحة الأدمن -->
       <section id="adminSection" class="hidden space-y-6">
         <div class="grid md:grid-cols-3 gap-4">
           <div class="bg-white p-4 rounded-2xl border shadow-sm text-center">
@@ -120,182 +128,4 @@
             <div class="text-xs text-slate-500 font-bold">كورسات</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border shadow-sm text-center">
-            <div class="text-2xl font-extrabold text-amber-600" id="statEnrollments">0</div>
-            <div class="text-xs text-slate-500 font-bold">طلبات اشتراك</div>
-          </div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border shadow-sm">
-          <h3 class="text-lg font-extrabold mb-3">طلبات اعتماد المدرسين</h3>
-          <div id="adminTeachersList" class="space-y-2"></div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border shadow-sm">
-          <h3 class="text-lg font-extrabold mb-3">إدارة الكورسات</h3>
-          <div id="adminCoursesList" class="space-y-2"></div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border shadow-sm">
-          <h3 class="text-lg font-extrabold mb-3">طلبات الاشتراك والدفع (محفظة 01281896861)</h3>
-          <div id="adminEnrollmentsList" class="space-y-2"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://fraiqqlfevydsipfjorx.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_dkEDEWRkdIu9TrRagouxuA_GITO66-n";
-    const WALLET_NUMBER = "01281896861";
-
-    let sb = null;
-    try {
-      if (window.supabase && typeof window.supabase.createClient === "function") {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      }
-    } catch (err) {
-      console.error("Supabase init error:", err);
-    }
-
-    let currentUser = JSON.parse(localStorage.getItem('idrak_user') || 'null');
-
-    function switchAuthTab(tab) {
-      const loginForm = document.getElementById('loginForm');
-      const registerForm = document.getElementById('registerForm');
-      const tabLogin = document.getElementById('tabLogin');
-      const tabRegister = document.getElementById('tabRegister');
-      if (!loginForm || !registerForm || !tabLogin || !tabRegister) return;
-
-      loginForm.classList.toggle('hidden', tab !== 'login');
-      registerForm.classList.toggle('hidden', tab !== 'register');
-      tabLogin.className = tab === 'login'
-        ? 'flex-1 py-2 rounded-lg font-bold text-sm bg-white shadow text-blue-800'
-        : 'flex-1 py-2 rounded-lg font-bold text-sm text-slate-600';
-      tabRegister.className = tab === 'register'
-        ? 'flex-1 py-2 rounded-lg font-bold text-sm bg-white shadow text-blue-800'
-        : 'flex-1 py-2 rounded-lg font-bold text-sm text-slate-600';
-    }
-
-    function toggleBio() {
-      const roleEl = document.getElementById('regRole');
-      const bioEl = document.getElementById('regBio');
-      if (!roleEl || !bioEl) return;
-      bioEl.classList.toggle('hidden', roleEl.value !== 'teacher');
-    }
-
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem('idrak_user');
-      renderApp();
-    }
-
-    function ensureDb() {
-      if (!sb) {
-        alert("تعذر تهيئة Supabase. تحقق من الإنترنت أو من اسم/مفتاح المشروع.");
-        return false;
-      }
-      return true;
-    }
-
-    async function handleLoginSubmit(e) {
-      e.preventDefault();
-      if (!ensureDb()) return;
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPass').value;
-
-      const { data, error } = await sb.from('profiles').select('*').eq('email', email).eq('password', password).maybeSingle();
-      if (error) return alert("خطأ من قاعدة البيانات: " + error.message);
-      if (!data) return alert("البريد الإلكتروني أو كلمة المرور غير صحيحة أو الحساب غير موجود");
-      currentUser = data;
-      localStorage.setItem('idrak_user', JSON.stringify(data));
-      renderApp();
-    }
-
-    async function handleRegisterSubmit(e) {
-      e.preventDefault();
-      if (!ensureDb()) return;
-      const role = document.getElementById('regRole').value;
-      const payload = {
-        full_name: document.getElementById('regName').value.trim(),
-        email: document.getElementById('regEmail').value.trim(),
-        password: document.getElementById('regPass').value,
-        role,
-        bio: document.getElementById('regBio').value.trim(),
-        is_approved: role === 'student'
-      };
-      const { error } = await sb.from('profiles').insert([payload]);
-      if (error) return alert("حدث خطأ أثناء إنشاء الحساب: " + error.message);
-      alert(role === 'teacher' ? "تم تسجيل حسابك بنجاح، بانتظار موافقة الأدمن." : "تم إنشاء حسابك! يمكنك تسجيل الدخول الآن.");
-      e.target.reset();
-      switchAuthTab('login');
-    }
-
-    async function handleAddCourse(e) {
-      e.preventDefault();
-      if (!ensureDb()) return;
-      const payload = {
-        teacher_id: currentUser.id,
-        teacher_name: currentUser.full_name,
-        title: document.getElementById('courseTitle').value.trim(),
-        price: Number(document.getElementById('coursePrice').value),
-        zoom_link: document.getElementById('courseZoom').value.trim(),
-        description: document.getElementById('courseDesc').value.trim(),
-        is_approved: false
-      };
-      const { error } = await sb.from('courses').insert([payload]);
-      if (error) return alert(error.message);
-      alert("تم إرسال الكورس لمراجعة الأدمن.");
-      e.target.reset();
-      loadTeacherData();
-    }
-
-    window.enrollCourse = async function(courseId, courseTitle, price) {
-      if (!ensureDb()) return;
-      const ref = prompt(`للاشتراك في "${courseTitle}" (${price} جنيه):\nحوّل المبلغ إلى رقم المحفظة: ${WALLET_NUMBER}\n\nأدخل رقم العملية أو رقم هاتفك المحوّل منه:`);
-      if (!ref) return;
-      const { error } = await sb.from('enrollments').insert([{
-        student_id: currentUser.id,
-        student_name: currentUser.full_name,
-        course_id: courseId,
-        course_title: courseTitle,
-        wallet_ref: ref,
-        status: 'pending'
-      }]);
-      if (error) return alert(error.message);
-      alert("تم إرسال طلب الاشتراك! سيظهر رابط Zoom فور موافقة الأدمن.");
-      loadStudentData();
-    };
-
-    async function loadStudentData() {
-      if (!ensureDb()) return;
-      const { data: courses } = await sb.from('courses').select('*').eq('is_approved', true);
-      const { data: myEnrolls } = await sb.from('enrollments').select('*').eq('student_id', currentUser.id);
-      const grid = document.getElementById('studentCoursesGrid');
-      grid.innerHTML = (courses || []).map(c => {
-        const en = (myEnrolls || []).find(e => e.course_id === c.id);
-        let actionBtn = `<button onclick="enrollCourse('${c.id}', '${c.title}',${c.price})" class="w-full bg-blue-700 text-white py-2 rounded-xl text-sm font-bold">اشترك الآن (${c.price} ج)</button>`;
-        if (en?.status === 'pending') actionBtn = `<div class="text-center text-xs font-bold bg-amber-100 text-amber-800 py-2 rounded-xl">بانتظار مراجعة الدفع</div>`;
-        if (en?.status === 'approved') actionBtn = `<a href="${c.zoom_link}" target="_blank" class="block text-center w-full bg-emerald-600 text-white py-2 rounded-xl text-sm font-bold">دخول حصة Zoom</a>`;
-        return `<div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <div class="font-extrabold text-blue-900">${c.title}</div>
-            <div class="text-xs text-slate-500 mt-0.5">المدرس: ${c.teacher_name || ''}</div>
-            <p class="text-sm text-slate-600 mt-2">${c.description || ''}</p>
-          </div>
-          ${actionBtn}
-        </div>`;
-      }).join('') || '<p class="text-sm text-slate-500">لا توجد كورسات معتمدة حالياً.</p>';
-    }
-
-    async function loadTeacherData() {
-      const pending = !currentUser.is_approved;
-      document.getElementById('teacherPendingAlert').classList.toggle('hidden', !pending);
-      document.getElementById('teacherContent').classList.toggle('hidden', pending);
-      if (pending || !ensureDb()) return;
-
-      const { data: courses } = await sb.from('courses').select('*').eq('teacher_id', currentUser.id);
-      document.getElementById('teacherCoursesList').innerHTML = (courses || []).map(c => `
-        <div class="bg-white p-4 rounded-2xl border shadow-sm">
-          <div class="flex justify-between items-center">
-            <span class="font-extrabold">${c.title}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full font-bold ${c.is_approved ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+            <div class="text-
