@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة إدراك التعليمية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #f8fafc; overflow-x: hidden; }
+    .watermark {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(-30deg, transparent, transparent 140px, #1e3a8a 140px, #1e3a8a 141px);
+      display: grid; grid-template-columns: repeat(4, 1fr); place-items: center;
+      font-size: 3rem; font-weight: 800; color: #1e3a8a; user-select: none;
+    }
+    .watermark span { transform: rotate(-25deg); }
+    .content-layer { position: relative; z-index: 1; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- العلامة المائية -->
+  <div class="watermark" aria-hidden="true">
+    <span>إدراك</span><span>إدراك</span><span>إدراك</span><span>إدراك</span>
+    <span>إدراك</span><span>إدراك</span><span>إدراك</span><span>إدراك</span>
+    <span>إدراك</span><span>إدراك</span><span>إدراك</span><span>إدراك</span>
+  </div>
+
+  <div class="content-layer min-h-screen flex flex-col">
+    <!-- الهيدر -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg">إ</div>
+          <span class="text-xl font-extrabold text-blue-900">منصة إدراك</span>
+        </div>
+        <div id="userNav" class="flex items-center gap-3"></div>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-1">
+      <!-- شاشة الدخول والتسجيل -->
+      <section id="authSection" class="max-w-md mx-auto">
+        <!-- صورة المنصة أعلى تسجيل الدخول -->
+        <div class="mb-4 rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
+          <img id="bannerImg" src="Gemini_Generated_Image_9d7ff7ef262fb268.jpeg" alt="منصة إدراك التعليمية"
+               class="w-full h-48 object-cover"
+               onerror="this.parentElement.innerHTML='<div class=\'p-8 text-center bg-gradient-to-l from-blue-900 to-blue-700 text-white\'><h1 class=\'text-2xl font-extrabold\'>منصة إدراك التعليمية</h1><p class=\'text-blue-100 mt-1 text-sm\'>تعلّم اليوم.. لتصنع الغد</p></div>'">
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div class="flex gap-2 mb-5 bg-slate-100 p-1 rounded-xl">
+            <button onclick="switchAuthTab('login')" id="tabLogin" class="flex-1 py-2 rounded-lg font-bold text-sm bg-white shadow text-blue-800">تسجيل الدخول</button>
+            <button onclick="switchAuthTab('register')" id="tabRegister" class="flex-1 py-2 rounded-lg font-bold text-sm text-slate-600">حساب جديد</button>
+          </div>
+
+          <form id="loginForm" class="space-y-3">
+            <input type="email" id="loginEmail" required placeholder="البريد الإلكتروني" class="w-full border rounded-xl px-4 py-2.5
