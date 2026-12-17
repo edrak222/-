@@ -46,6 +46,41 @@
       <section id="authSection" class="max-w-md mx-auto">
         <!-- صورة المنصة أعلى تسجيل الدخول -->
         <div class="mb-4 rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
-          <img id="bannerImg" src="Gemini_Generated_Image_9d7ff7ef262fb268.jpeg" alt="منصة إدراك التعليمية"
-               class="w-full h-48 object-cover"
-               onerror="this.parentElement.innerHTML='<div class=\'p-8 text-center bg-gradient-to-l from-blue-900 to-blue-700 text-white\'><h
+          <img id="bannerImg" src="Gemini_Generated_Image_9d7ff7ef262fb268.jpeg" alt="منصة إدراك التعليمية" class="w-full h-48 object-cover">
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div class="flex gap-2 mb-5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" id="tabLogin" onclick="window.switchAuthTab('login')" class="flex-1 py-2 rounded-lg font-bold text-sm bg-white shadow text-blue-800">تسجيل الدخول</button>
+            <button type="button" id="tabRegister" onclick="window.switchAuthTab('register')" class="flex-1 py-2 rounded-lg font-bold text-sm text-slate-600">حساب جديد</button>
+          </div>
+
+          <form id="loginForm" class="space-y-3">
+            <input type="email" id="loginEmail" required placeholder="البريد الإلكتروني" class="w-full border rounded-xl px-4 py-2.5 text-sm outline-blue-600">
+            <input type="password" id="loginPass" required placeholder="كلمة المرور" class="w-full border rounded-xl px-4 py-2.5 text-sm outline-blue-600">
+            <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl transition">دخول</button>
+          </form>
+
+          <form id="registerForm" class="space-y-3 hidden">
+            <input type="text" id="regName" required placeholder="الاسم الكامل" class="w-full border rounded-xl px-4 py-2.5 text-sm outline-blue-600">
+            <input type="email" id="regEmail" required placeholder="البريد الإلكتروني" class="w-full border rounded-xl px-4 py-2.5 text-sm outline-blue-600">
+            <input type="password" id="regPass" required placeholder="كلمة المرور" class="w-full border rounded-xl px-4 py-2.5 text-sm outline-blue-600">
+            <select id="regRole" onchange="window.toggleBio()" class="w-full border rounded-xl px-4 py-2.5 text-sm outline-blue-600 bg-white">
+              <option value="student">طالب</option>
+              <option value="teacher">مدرس</option>
+            </select>
+            <textarea id="regBio" placeholder="الخبرات والمؤهلات (للمدرسين)" class="w-full border rounded-xl px-4 py-2.5 text-sm outline-blue-600 hidden"></textarea>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition">إنشاء حساب</button>
+          </form>
+
+          <div class="mt-4 pt-4 border-t text-xs text-slate-500 text-center">
+            دخول الأدمن الافتراضي: <b>admin@idrak.com</b> / <b>admin123</b>
+          </div>
+        </div>
+      </section>
+
+      <!-- لوحة الطالب -->
+      <section id="studentSection" class="hidden space-y-6">
+        <div class="bg-blue-900 text-white p-5 rounded-2xl shadow">
+          <h2 class="text-xl font-extrabold">أهلاً بك في منصة إدراك</h2>
+          <p class="text-blue-100 text-sm mt-1">للاشتراك في أي كورس، حوّل المبلغ على رقم المحفظة: <b class="bg-white
